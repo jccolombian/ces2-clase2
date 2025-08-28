@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista2</title>
+</head>
+<body>
+<table>
+    <thead>
+    <tr>
+        <th colspan="2">Orden descendente por edad</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${descendenteEdad}">
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.age}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

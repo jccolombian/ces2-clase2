@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista15</title>
+</head>
+<body>
+    <h1>Estadisticas de los correos de los empleados</h1>
+
+    <dl>
+        <dt>Conteo de personas:</dt>
+        <dd th:text="${conteo}">0</dd>
+
+        <dt>Suma Total de correos:</dt>
+        <dd th:text="${#numbers.formatDecimal(sumatotal, 1, 0)}">0</dd>
+
+        <dt>Promedio de correos:</dt>
+        <dd th:text="${#numbers.formatDecimal(promedio, 1, 2)}">0.00</dd>
+
+        <dt>Mínimo número de correos:</dt>
+        <dd th:text="${min}">0</dd>
+
+        <dt>Máximo número de correos:</dt>
+        <dd th:text="${max}">0</dd>
+    </dl>
+
+
+</body>
+</html>

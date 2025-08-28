@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http:www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista21</title>
+</head>
+<body>
+  <h1>Empleados sin correo</h1>
+  <ul>
+    <li th:each="amigo : ${masdeuno}" th:text="${amigo}"></li>
+  </ul>
+
+  <h1>Empleados con mas de 1 correo</h1>
+  <ul>
+    <li th:each="amigo : ${sincorreos}" th:text="${amigo}"></li>
+  </ul>
+</body>
+</html>

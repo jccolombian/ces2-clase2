@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista9</title>
+</head>
+<body>
+<h1>Oldest person of each letter:</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Letra</th>
+        <th>Persona</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="entry : ${resultado}">
+        <td th:text="${entry.key}"></td>
+        <td>
+            <ul>
+                <li th:each="value : ${entry.value}" th:text="${value}"></li>
+            </ul>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

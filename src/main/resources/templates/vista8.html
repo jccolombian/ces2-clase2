@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>vista8</title>
+</head>
+<body>
+<table>
+  <thead>
+  <tr>
+    <th>Ordenadas por edad y luego por nombre</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="value : ${resultado}">
+    <td th:text="${value}"></td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

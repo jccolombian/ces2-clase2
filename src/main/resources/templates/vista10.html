@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista9</title>
+</head>
+<body>
+<h1>Personas agrupadas por edad</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Key</th>
+        <th>Persona Name</th>
+        <th>Persona Age</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="entry : ${resultado}">
+        <td th:text="${entry.key}"></td>
+        <td th:each="persona : ${entry.value}">
+            <span th:text="${persona.name}"></span>
+        </td>
+        <td th:each="persona : ${entry.value}">
+            <span th:text="${persona.age}"></span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
