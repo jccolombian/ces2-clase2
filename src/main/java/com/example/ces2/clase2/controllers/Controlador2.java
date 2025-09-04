@@ -129,5 +129,90 @@ public class Controlador2 {
         return "vista21";
     }
 
+    @GetMapping("peticion22")
+    public String peticion22(Model model){
+
+        Map<String, Long> namesCount =
+                Empleados.lista.stream()
+                        .collect(Collectors.groupingBy(Empleado::getFirstName, Collectors.counting()));
+        System.out.println(namesCount);
+
+
+
+        model.addAttribute("resultado",namesCount);
+
+        return "vista22";
+    }
+
+    @GetMapping("peticion23")
+    public String peticion23(Model model){
+
+        Map<String, Integer> namesCount =
+                Empleados.lista.stream()
+                        .collect(
+                                Collectors.groupingBy(Empleado::getFirstName, Collectors.collectingAndThen(Collectors.counting(), Long::intValue))
+                        );
+
+        // El tipo de los conteos es entero en lugar de long.
+
+        model.addAttribute("resultado",namesCount);
+
+        return "vista22"; // La misma vista
+    }
+
+    @GetMapping("peticion24")
+    public String peticion24(Model model){
+
+        Map<String, Integer> namesCount =
+                Empleados.lista.stream()
+                        .collect(Collectors.groupingBy(
+                                Empleado::getLastName,
+                                Collectors.summingInt(person -> person.getEmailAddresses().size())));
+
+        // El tipo de los conteos es entero en lugar de long.
+
+        model.addAttribute("resultado",namesCount);
+
+        return "vista22"; // La misma vista
+    }
+
+    @GetMapping("peticion25")
+    public String peticion25(Model model){
+
+        Map<String, List<String>> lastNamesAndEmailAddressesFiltered =
+                Empleados.lista.stream()
+                        .collect(
+                                Collectors.groupingBy(Empleado::getLastName,
+                                        Collectors.flatMapping(person -> person.getEmailAddresses().stream().map(String::toLowerCase),
+                                                Collectors.filtering(address -> address.endsWith( ".com" ), Collectors.toList()))));
+
+
+        model.addAttribute("resultado",lastNamesAndEmailAddressesFiltered);
+
+        return "vista23";
+    }
+
+    @GetMapping("peticion26")
+    public String peticion26(Model model){
+
+        record CantidadCorreos(
+                Empleado pocos,
+                Empleado muchos
+        ){}
+
+        CantidadCorreos correosEmpleados =
+                Empleados.lista.stream()
+                        .collect(
+                                Collectors.teeing(
+                                        Collectors.minBy(Comparator.comparing(person -> person.getEmailAddresses().size())),
+                                        Collectors.maxBy(Comparator.comparing(person -> person.getEmailAddresses().size())),
+                                        (min, max) ->
+                                                new CantidadCorreos (min.orElse( new Empleado()),
+                                                        max.orElse( new Empleado() ))));
+
+        model.addAttribute("resultado",correosEmpleados);
+
+        return "vista24";
+    }
 
 }

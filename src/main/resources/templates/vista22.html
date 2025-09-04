@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista22</title>
+</head>
+<body>  <h1>Conteo por nombres repetidos</h1>
+<table>
+  <thead>
+  <tr>
+    <th>Nombre</th>
+    <th>Conteo</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="entry : ${resultado}">
+    <td th:text="${entry.key}"></td>
+    <td>
+
+      <p th:text="${entry.value}"></p>
+
+    </td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

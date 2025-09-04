@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista23</title>
+</head>
+<body>
+<h1>Personas agrupadas por apellido con correos .com</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Apellido</th>
+        <th>Correos .com</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="entry : ${resultado}">
+        <td th:text="${entry.key}"></td>
+        <td th:each="correo : ${entry.value}">
+            <span th:text="${correo}"></span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
